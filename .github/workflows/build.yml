@@ -1,0 +1,42 @@
+name: Build AMAN JARVIS APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'AMAN_JARVIS_V1_Android_Studio_Project.zip'
+      - '.github/workflows/build.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Extract Android Project
+        run: |
+          unzip -q AMAN_JARVIS_V1_Android_Studio_Project.zip -d extracted
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Build APK
+        run: |
+          gradle -p extracted/AMAN_JARVIS_V1 assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: AMAN-JARVIS-APK
+          path: extracted/AMAN_JARVIS_V1/app/build/outputs/apk/debug/app-debug.apk
+          
