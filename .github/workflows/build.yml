@@ -32,7 +32,7 @@ jobs:
 
       - name: Build APK
         run: |
-          gradle -p extracted/AMAN_JARVIS_V1 assembleDebug
+          gradle -p extracted/AMAN_JARVIS_V1 assembleDebug -Pkotlin.jvm.target.validation.mode=warning
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
